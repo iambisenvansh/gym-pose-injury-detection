@@ -1,0 +1,155 @@
+% IEEE Conference Paper Template
+% AI-Based Weightlifting Form Detection and Injury Risk Prediction
+
+\documentclass[conference]{IEEEtran}
+\usepackage{cite}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage{textcomp}
+\usepackage{xcolor}
+
+\begin{document}
+
+\title{AI-Based Weightlifting Form Detection and Injury Risk Prediction Using Human Pose Estimation and LSTM Networks}
+
+\author{
+\IEEEauthorblockN{Your Name}
+\IEEEauthorblockA{\textit{Department} \\
+\textit{University Name}\\
+City, Country \\
+email@university.edu}
+\and
+\IEEEauthorblockN{Co-Author Name}
+\IEEEauthorblockA{\textit{Department} \\
+\textit{University Name}\\
+City, Country \\
+coauthor@university.edu}
+}
+
+\maketitle
+
+\begin{abstract}
+This paper presents a novel approach for real-time weightlifting form assessment and injury risk prediction using computer vision and deep learning techniques. Our system combines MediaPipe pose estimation with Long Short-Term Memory (LSTM) networks to analyze temporal movement patterns in weightlifting exercises. The proposed method extracts biomechanically relevant joint angles from pose keypoints and uses them to classify form quality and predict injury risk. Experimental results on a dataset of [X] weightlifting videos demonstrate [Y]\% accuracy in form classification and [Z]\% accuracy in injury risk prediction. The system operates in real-time, making it suitable for practical applications in fitness and rehabilitation settings.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Human pose estimation, LSTM networks, computer vision, weightlifting, injury prevention, biomechanical analysis
+\end{IEEEkeywords}
+
+\section{Introduction}
+Weightlifting is a popular form of exercise that, when performed correctly, provides numerous health benefits. However, improper form can lead to serious injuries, particularly to the lower back, knees, and shoulders. Traditional methods of form assessment rely on human experts, which is not scalable and may not be available to all practitioners.
+
+Recent advances in computer vision and deep learning have made it possible to automatically analyze human movement patterns. This paper proposes an AI-based system that can assess weightlifting form in real-time and predict injury risk based on movement analysis.
+
+\section{Related Work}
+\subsection{Human Pose Estimation}
+Recent developments in pose estimation include...
+
+\subsection{Movement Analysis in Sports}
+Previous work on sports movement analysis...
+
+\subsection{Injury Risk Assessment}
+Existing approaches to injury risk prediction...
+
+\section{Methodology}
+\subsection{System Architecture}
+Our system consists of four main components:
+\begin{enumerate}
+    \item Pose estimation using MediaPipe
+    \item Feature extraction (joint angle calculation)
+    \item Temporal analysis using LSTM networks
+    \item Classification and risk assessment
+\end{enumerate}
+
+\subsection{Pose Estimation}
+We use Google's MediaPipe Pose solution to extract 33 body landmarks from video frames. MediaPipe provides real-time performance and robust tracking capabilities.
+
+\subsection{Feature Engineering}
+From the pose landmarks, we calculate biomechanically relevant joint angles:
+\begin{itemize}
+    \item Knee angles (left and right)
+    \item Hip angles (left and right)
+    \item Trunk lean angle
+    \item Ankle angles (left and right)
+\end{itemize}
+
+\subsection{LSTM Network Architecture}
+Our LSTM network processes sequences of joint angles to capture temporal dependencies in movement patterns. The network architecture includes:
+\begin{itemize}
+    \item Input layer: 6 joint angles
+    \item LSTM layers: 2 layers with 128 hidden units each
+    \item Attention mechanism for focusing on critical time steps
+    \item Output layers: Form quality (3 classes) and injury risk (2 classes)
+\end{itemize}
+
+\section{Experimental Setup}
+\subsection{Dataset}
+We collected a dataset of [X] weightlifting videos featuring squat and deadlift exercises. The dataset includes:
+\begin{itemize}
+    \item [Y] videos with correct form
+    \item [Z] videos with various form errors
+    \item Expert annotations for form quality and injury risk
+\end{itemize}
+
+\subsection{Training Procedure}
+The model was trained using:
+\begin{itemize}
+    \item Adam optimizer with learning rate 0.001
+    \item Cross-entropy loss for both classification tasks
+    \item Early stopping with patience of 10 epochs
+    \item 80/10/10 train/validation/test split
+\end{itemize}
+
+\section{Results}
+\subsection{Form Classification Results}
+Our model achieved the following performance on form classification:
+\begin{itemize}
+    \item Overall accuracy: [X]\%
+    \item Precision: [Y]\%
+    \item Recall: [Z]\%
+    \item F1-score: [W]\%
+\end{itemize}
+
+\subsection{Injury Risk Prediction Results}
+For injury risk prediction:
+\begin{itemize}
+    \item Accuracy: [X]\%
+    \item Sensitivity: [Y]\%
+    \item Specificity: [Z]\%
+    \item AUC: [W]
+\end{itemize}
+
+\subsection{Real-time Performance}
+The system processes video at [X] FPS on standard hardware, making it suitable for real-time applications.
+
+\section{Discussion}
+\subsection{Clinical Implications}
+The ability to automatically assess form and predict injury risk has significant implications for:
+\begin{itemize}
+    \item Injury prevention in fitness settings
+    \item Rehabilitation monitoring
+    \item Remote coaching and training
+\end{itemize}
+
+\subsection{Limitations}
+Current limitations include:
+\begin{itemize}
+    \item Dependence on camera angle and lighting
+    \item Limited to specific exercise types
+    \item Need for larger, more diverse datasets
+\end{itemize}
+
+\section{Conclusion}
+We presented an AI-based system for weightlifting form assessment and injury risk prediction. The system demonstrates promising results and has potential for practical applications in fitness and healthcare settings. Future work will focus on expanding to more exercise types and improving robustness to varying conditions.
+
+\section{Acknowledgments}
+We thank [acknowledgments].
+
+\begin{thebibliography}{00}
+\bibitem{b1} Author, "Title," Journal, vol. X, no. Y, pp. Z-W, Year.
+\bibitem{b2} Author, "Title," Conference, Year, pp. X-Y.
+% Add more references as needed
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,60 @@
+# Core deep learning and computer vision
+torch>=1.12.0
+torchvision>=0.13.0
+opencv-python>=4.6.0
+mediapipe>=0.8.11
+schema-specifications, ipython, httpx, gitpython, black, arrow, argon2-cffi-bindings, wandb, torchvision, seaborn, mediapipe, jsonschema, isoduration, ipywidgets, ipykernel, argon2-cffi, nbformat, jupyter-console, nbclient, jupyter-events, nbconvert, jupyter-server, notebook-shim, jupyterlab-server, jupyter-lsp, jupyterlab, notebook, jupyter
+ERROR: Could not install packages due to an OSError: [Errno 2] No such file or directory: 'C:\\Users\\bisen\\OneDrive\\Desktop\\gym-pose-injury-detection\\venv\\share\\jupyter\\labextensions\\@jupyter-widgets\\jupyterlab-manager\\static\\vendors-node_modules_d3-color_src_color_js-node_modules_d3-format_src_defaultLocale_js-node_m-09b215.2643c43f22ad111f4f82.js.map'
+HINT: This error might have occurred since this system does not have Windows Long Path support enabled. You can find information on how to enable this at https://pip.pypa.io/warnings/enable-long-paths
+
+
+[notice] A new release of pip is available: 24.0 -> 26.0
+[notice] To update, run: python.exe -m pip install --upgrade pip
+(venv) (base) PS C:\Users\bisen\OneDrive\Desktop\gym-pose-injury-detection> python -c "import torch; print('PyTorch:', torch.__version__)"
+Traceback (most recent call last):
+  File "<string>", line 1, in <module>
+ModuleNotFoundError: No module named 'torch'
+(venv) (base) PS C:\Users\bisen\OneDrive\Desktop\gym-pose-injury-detection> 
+# Data processing and analysis
+numpy>=1.21.0
+pandas>=1.4.0
+scipy>=1.8.0
+scikit-learn>=1.1.0
+
+# Visualization
+matplotlib>=3.5.0
+seaborn>=0.11.0
+plotly>=5.0.0
+
+# Jupyter notebook support
+jupyter>=1.0.0
+ipykernel>=6.0.0
+notebook>=6.4.0
+
+# Configuration and utilities
+pyyaml>=6.0
+tqdm>=4.64.0
+pillow>=9.0.0
+
+# Video processing
+imageio>=2.19.0
+imageio-ffmpeg>=0.4.7
+
+# Model tracking and experiment management
+tensorboard>=2.9.0
+wandb>=0.12.0  # Optional: for experiment tracking
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=3.0.0
+
+# Code quality
+black>=22.0.0
+flake8>=4.0.0
+isort>=5.10.0
+
+# Documentation
+sphinx>=4.5.0  # Optional: for documentation generation
+
+# Research paper utilities
+latex>=0.7.0  # Optional: for LaTeX compilation

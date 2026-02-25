@@ -1,0 +1,194 @@
+╔══════════════════════════════════════════════════════════════════════╗
+║                   WHERE TO PUT YOUR VIDEO DATA                        ║
+╚══════════════════════════════════════════════════════════════════════╝
+
+📁 YOUR PROJECT FOLDER:
+C:\Users\bisen\OneDrive\Desktop\gym-pose-injury-detection\
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         FOLDER STRUCTURE                             │
+└─────────────────────────────────────────────────────────────────────┘
+
+gym-pose-injury-detection/
+│
+├── data/
+│   │
+│   ├── raw/  ◄─────────────────────── PUT YOUR VIDEOS HERE!
+│   │   │
+│   │   ├── squat/  ◄────────────────  SQUAT VIDEOS GO HERE
+│   │   │   ├── squat_01.mp4  ◄────── Your video file
+│   │   │   ├── squat_02.mp4
+│   │   │   ├── squat_03.mp4
+│   │   │   ├── squat_04.mp4
+│   │   │   └── ...
+│   │   │
+│   │   └── deadlift/  ◄───────────── DEADLIFT VIDEOS GO HERE
+│   │       ├── deadlift_01.mp4
+│   │       ├── deadlift_02.mp4
+│   │       └── ...
+│   │
+│   ├── processed/  ◄──────────────── AUTO-GENERATED (Don't touch!)
+│   │   ├── keypoints/
+│   │   └── angles/  ◄─────────────── Angle CSV files (auto-created)
+│   │       ├── squat_angles_squat_01.csv
+│   │       ├── squat_angles_squat_02.csv
+│   │       └── ...
+│   │
+│   └── annotations/  ◄─────────────── AUTO-GENERATED
+│       └── labels.csv  ◄───────────── Your labels (auto-created)
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                    HOW TO GET TO THE FOLDER                          │
+└─────────────────────────────────────────────────────────────────────┘
+
+METHOD 1: Using File Explorer
+─────────────────────────────
+1. Open File Explorer (Windows + E)
+2. Navigate to: C:\Users\bisen\OneDrive\Desktop\gym-pose-injury-detection
+3. Open folder: data
+4. Open folder: raw
+5. Open folder: squat
+6. COPY YOUR VIDEOS HERE!
+
+
+METHOD 2: Using Command Line
+─────────────────────────────
+cd C:\Users\bisen\OneDrive\Desktop\gym-pose-injury-detection\data\raw\squat
+explorer .
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         WHAT TO PUT THERE                            │
+└─────────────────────────────────────────────────────────────────────┘
+
+VIDEO FILES:
+├── squat_01.mp4  ◄── Correct form squat
+├── squat_02.mp4  ◄── Incorrect form (knee valgus)
+├── squat_03.mp4  ◄── Correct form squat
+├── squat_04.mp4  ◄── Incorrect form (forward lean)
+├── squat_05.mp4  ◄── Correct form squat
+└── ...
+
+REQUIREMENTS:
+✅ Format: MP4, AVI, or MOV
+✅ Duration: 5-15 seconds (1 repetition)
+✅ Quality: Clear, full body visible
+✅ Lighting: Good lighting
+✅ Angle: Side view or front view
+✅ Quantity: Start with 10-20 videos
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                      COMPLETE WORKFLOW                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+STEP 1: GET VIDEOS
+──────────────────
+Option A: Record with smartphone
+Option B: Download from YouTube (with permission)
+Option C: Use public dataset
+
+STEP 2: PUT VIDEOS IN FOLDER
+─────────────────────────────
+Copy to: data/raw/squat/
+Name as: squat_01.mp4, squat_02.mp4, etc.
+
+STEP 3: PROCESS VIDEOS
+──────────────────────
+Run: python process_videos.py
+Result: Creates angle CSV files in data/processed/angles/
+
+STEP 4: LABEL DATA
+──────────────────
+Run: python tools/label_data.py
+Result: Creates labels.csv in data/annotations/
+
+STEP 5: TRAIN MODEL
+───────────────────
+Run: python src/training/train.py
+Result: Trained LSTM model!
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                    QUICK START (NO DATA YET)                         │
+└─────────────────────────────────────────────────────────────────────┘
+
+OPTION 1: Test with Webcam First
+─────────────────────────────────
+python test_pose.py
+→ Type 'y' when asked to run live demo
+→ See if pose detection works on you!
+
+
+OPTION 2: Start with 5 Sample Videos
+─────────────────────────────────────
+1. Record 5 squat videos with your phone
+2. Transfer to computer
+3. Copy to: data/raw/squat/
+4. Run: python process_videos.py
+5. Check if it works!
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                         EXAMPLE SESSION                              │
+└─────────────────────────────────────────────────────────────────────┘
+
+# Navigate to squat folder
+cd data\raw\squat
+
+# Check what's there (should be empty initially)
+dir
+
+# Copy your videos here
+# (Use File Explorer to drag and drop)
+
+# Go back to project root
+cd ..\..\..
+
+# Process the videos
+python process_videos.py
+
+# Output:
+# ✅ Processing squat_01.mp4...
+# ✅ Processing squat_02.mp4...
+# ✅ Saved: data/processed/angles/squat_angles_squat_01.csv
+# ✅ Saved: data/processed/angles/squat_angles_squat_02.csv
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                      IMPORTANT NOTES                                 │
+└─────────────────────────────────────────────────────────────────────┘
+
+⚠️  DON'T put videos in processed/ folder - that's auto-generated!
+⚠️  DON'T rename the folders - scripts expect these exact names
+✅  DO name your videos clearly (squat_01.mp4, squat_02.mp4)
+✅  DO keep videos short (5-15 seconds each)
+✅  DO ensure full body is visible in videos
+
+
+┌─────────────────────────────────────────────────────────────────────┐
+│                      YOUR NEXT COMMAND                               │
+└─────────────────────────────────────────────────────────────────────┘
+
+IF YOU HAVE NO VIDEOS YET:
+──────────────────────────
+python test_pose.py
+→ Test if everything works with your webcam
+
+
+IF YOU HAVE VIDEOS:
+───────────────────
+1. Copy videos to: data/raw/squat/
+2. Run: python process_videos.py
+
+
+NEED MORE HELP?
+───────────────
+Read: WHERE_TO_PUT_DATA.md (detailed guide)
+Read: START_HERE.md (complete workflow)
+
+
+╔══════════════════════════════════════════════════════════════════════╗
+║  SUMMARY: Put your MP4 videos in data/raw/squat/ folder!            ║
+╚══════════════════════════════════════════════════════════════════════╝
